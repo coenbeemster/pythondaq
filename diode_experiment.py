@@ -28,9 +28,8 @@ for v in range (0, 1023):
     SI_send_voltage = v * (max_voltage_arduino / max_ardiuno_voltage_step)
 
     print("|-----------------------------------------------------------------------------|")
-    print(f"The raw LED-voltage when the Ardiuno sends a voltage of {SI_send_voltage:.2f} Volt = {raw_led_voltage}.")
-    print(f"The raw resitor-voltage when the Ardiuno sends a voltage of {SI_send_voltage:.2f} Volt = {raw_resistor_voltage}.")
-    print(f"The LED-voltage when the Ardiuno sends a voltage of {SI_send_voltage:.2f} Volt = {SI_led_voltage:.2f} Volt.")
-    print(f"The resitor-voltage when the Ardiuno sends a voltage of {SI_send_voltage:.2f} Volt = {SI_resistor_voltage:.2f} Volt.")
+    print(f"Send voltage = {SI_send_voltage:.2f}")
+    print(f"LED: {raw_led_voltage} = {SI_led_voltage:.2f} Volt.")
+    print(f"Resistor: {raw_resistor_voltage} = {SI_resistor_voltage:.2f} Volt.")
     print("|-----------------------------------------------------------------------------|")
     print("")
