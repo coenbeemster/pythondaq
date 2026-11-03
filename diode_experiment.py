@@ -23,7 +23,7 @@ SI_led_current_list = []
 error_SI_led_voltage_list = []
 error_SI_led_current_list = []
 
-amount_of_measurements = 3
+amount_of_measurements = 10
 
 for v in range (0, 1024):
     total_raw_resistor_voltage = []
@@ -58,8 +58,8 @@ for v in range (0, 1024):
         #errors
     sigma_SI_led_voltage = sigma_raw_led_voltage * (max_voltage_arduino / max_ardiuno_voltage_step)
     sigma_SI_led_current = sigma_SI_led_voltage / resistance
-    error_SI_led_voltage = sigma_SI_led_voltage * ((amount_of_measurements)**0.5)
-    error_SI_led_current = sigma_SI_led_current * ((amount_of_measurements)**0.5)
+    error_SI_led_voltage = sigma_SI_led_voltage * ((amount_of_measurements)**(-0.5))
+    error_SI_led_current = sigma_SI_led_current * ((amount_of_measurements)**(-0.5))
     
     # Adding voltage and current values to the lists.
         #values
@@ -79,9 +79,10 @@ raw_send_voltage = device.query(f"OUT:CH0 0") #puts led off after measuring
 error_SI_led_voltage_array = np.array(error_SI_led_voltage_list)
 error_SI_led_current_array = np.array(error_SI_led_current_list)
 
-plt.errorbar(SI_led_voltage, SI_led_current, xerr = error_SI_led_voltage_array, yerr = error_SI_led_current_array) #plot
+
+plt.errorbar(SI_led_voltage_list, SI_led_current_list, xerr = error_SI_led_voltage_array, yerr = error_SI_led_current_array) #plot
 plt.ylabel('Current(I) in Ampère (A)')
 plt.xlabel('Voltage (U) in Volt (V)')
 
-plt.savefig('Led_Current-Voltage_graph')
+plt.savefig('Led_Current-Voltage_graph_4')
 
