@@ -6,6 +6,8 @@ import matplotlib.pyplot as plt
 
 import numpy as np
 
+import csv
+
 rm = pyvisa.ResourceManager("@py")
 ports = rm.list_resources()
 print(ports)
@@ -69,9 +71,9 @@ for v in range (0, 1024):
     error_SI_led_voltage_list.append(error_SI_led_voltage)
     error_SI_led_current_list.append(error_SI_led_current)
     
-    print("|--------------------------------------------------------------------------------|")
+    print("|------------------------------------------------------------------------------------|")
     print(f"    Send voltage = {SI_send_voltage:.2f}    |   LED: {raw_led_voltage:.2f} ({SI_led_voltage:.2f} V)    |   Resistor: {raw_resistor_voltage:.2f} ({SI_resistor_voltage:.2f} V).")
-    print("|--------------------------------------------------------------------------------|")
+    print("|------------------------------------------------------------------------------------|")
     print("")
 
 raw_send_voltage = device.query(f"OUT:CH0 0") #puts led off after measuring
@@ -79,7 +81,13 @@ raw_send_voltage = device.query(f"OUT:CH0 0") #puts led off after measuring
 error_SI_led_voltage_array = np.array(error_SI_led_voltage_list)
 error_SI_led_current_array = np.array(error_SI_led_current_list)
 
+with open("measurements.csv", "w", newline = "") as csvfile: #alles in een csv bestand zetten.
+    writer = csv.writer(csvfile)
+    writer.writerow(["U [V]", "I [A]", "sigma_U", "sigma_I"])
+    for U, I, sigma_U, sigma_I in zip(SI_led_voltage_list, SI_led_current_list, error_SI_led_voltage_list, error_SI_led_current_list):
+        writer.writerow([U, I, sigma_U, sigma_I])
 
+#plotten
 plt.errorbar(SI_led_voltage_list, SI_led_current_list, xerr = error_SI_led_voltage_array, yerr = error_SI_led_current_array) #plot
 plt.ylabel('Current(I) in Ampère (A)')
 plt.xlabel('Voltage (U) in Volt (V)')
