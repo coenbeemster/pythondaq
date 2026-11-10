@@ -1,3 +1,5 @@
+"""View of MVC in which the user can do experiments without having to bother about controling the Arduino or doing the maths behind measuring."""
+
 import csv
 
 import matplotlib.pyplot as plt
@@ -12,7 +14,7 @@ start = float(input("From which voltage do you want to start measuring?"))
 stop = float(input("At which voltage do you wnat to stop measuring (max = 3.3V)?"))
 step = float(input("How big do you want your steps to be in Volt? (step<stop)"))
 amount_of_measurements = int(input("How much measurements do you want to do?"))
-
+"""User is able to measure how he wants to measure."""
 
 (  # setting the output lists equal to the measurement which will return those lists
     SI_led_voltage_list,
@@ -20,8 +22,10 @@ amount_of_measurements = int(input("How much measurements do you want to do?"))
     error_SI_led_voltage_list,
     error_SI_led_current_list,
 ) = measurement_1.scan(start, stop, step, amount_of_measurements)
+"""Actually taking the wanted lists out of the controler."""
 
 with open("measurements.csv", "w", newline="") as csvfile:  # everything in csv file.
+    """Writing the data into a csv file (usefull for further data processing)."""
     writer = csv.writer(csvfile)
     writer.writerow(["U [V]", "I [A]", "sigma_U", "sigma_I"])
     for U, I, sigma_U, sigma_I in zip(
@@ -35,7 +39,10 @@ with open("measurements.csv", "w", newline="") as csvfile:  # everything in csv 
 
 error_SI_led_voltage_array = np.array(error_SI_led_voltage_list)
 error_SI_led_current_array = np.array(error_SI_led_current_list)
-# plotting
+"""Converting lists into arrays, list are just values, arrays can be seen like vectors/matrices, you can multiply them, add them ub, subtract them etc..."""
+
+
+"""Plotting the voltage vs current over LED."""
 plt.errorbar(
     SI_led_voltage_list,
     SI_led_current_list,

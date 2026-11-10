@@ -9,10 +9,10 @@ class DiodeExperiment:
     """Discribes by code how the Arduino had to act to measure and which calculations/operations are nesscesarily to measure well."""
 
     def __init__(self, port):
-        """_summary_
+        """Using parameters from outside this class.
 
         Args:
-            port (_type_): _description_
+            port (str): The name of the physical port that the Arduino is plugged in.
         """
         self.device_arduino_steps = 1023
         self.device_max_voltage = 3.3  # Volt
@@ -27,6 +27,20 @@ class DiodeExperiment:
         self.resistance = 220  # Ohm
 
     def scan(self, start, stop, step, amount_of_measurements):
+        """Actually meassuring.
+
+        Args:
+            start (float): The voltage in SI units (Volt [V]) from where measuring starts, this can be usefull to set greater then zero if you are not interest in the part of your graph where the LED is not burning.
+            stop (float): The voltage in SI units (Volt [V]) where we stop measuring. Usually at the maximum voltage of 3.3 V.
+            step (float): The step size in SI units (Volt [V]) between output values in SI units (Volt [V]). Bigger steps will cause the code to run faster but will cause less data.
+            amount_of_measurements (int): Amount of times that each value gets measured, more measurements will cause less error but the code wil take longer to run.
+
+        Returns:
+            SI_led_voltage_list (list[float]): A list with all the mean values per value in SI units (Volt [V]). With values I mean the voltage over the LED.
+            SI_led_current_list (list[float]): A list with all the mean values per value in SI units (Ampère [A]). With values I mean the current over the LED.
+            error_SI_led_voltage_list (list[float]):A list with all the errors on voltage per value in SI units (Volt [V]).
+            error_SI_led_current_list (list[float])A list with all the errors on current per value in SI units (Ampère [A]).
+        """
         SI_led_voltage_list = []
         SI_led_current_list = []
         error_SI_led_voltage_list = []
