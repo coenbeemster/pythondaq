@@ -1,10 +1,19 @@
+"""Control file MCV, the code in which the process of measuring is described based on the commands setted up in the Model file. All the calculations that have to be done in order to accieve the output wanted in the view file."""
+
 import numpy as np
 
 from arduino_device import ArduinoVISADevice
 
 
 class DiodeExperiment:
+    """Discribes by code how the Arduino had to act to measure and which calculations/operations are nesscesarily to measure well."""
+
     def __init__(self, port):
+        """_summary_
+
+        Args:
+            port (_type_): _description_
+        """
         self.device_arduino_steps = 1023
         self.device_max_voltage = 3.3  # Volt
 

@@ -53,10 +53,10 @@ class ArduinoVISADevice:
     def set_output_voltage(self, v_SI):  # input voltage in Volt
         """Putting a voltage on channel 0, magintude of voltage in SI units (Volt [V]).
         Args:
-            v_SI (float): _description_
+            v_SI (float): The voltage in SI units (Volt [V])
 
         Returns:
-            _type_: _description_
+            raw_send_voltage (int): The voltage in Arduino step units that the Arduino puts on channel 0 (OUT:CH0) in Arduino step units.
         """
         self.v_SI = v_SI
         self.v_arduino_units = (
@@ -68,17 +68,36 @@ class ArduinoVISADevice:
         return self.raw_send_voltage
 
     def get_output_value(self):
+        """Command to measure the voltage in Arduino step units that is sended trough channel 0.
+
+        Returns:
+            output_value (int): The voltage that is sended trough channel 0 in Arduino step units.
+        """
         self.output_value = self.device.query(
             f"OUT:CH0 {self.v_arduino_units}"
         )  # raw_send_voltage
         return self.output_value
 
     def get_output_voltage(self):
+        """Command to measure the voltage in SI units (Volt [V]) that is sended trough channel 0.
+
+        Returns:
+            output_voltage (int): The voltage that is sended trough channel 0 in SI units (Volt [V]).
+        """
         self.output_voltage = (
             (self.device.query(f"OUT:CH0 {self.v_arduino_units}")) / self.arduino_steps
         ) * self.max_voltage
+        return self.output_voltage
 
     def get_input_value(self, channel):
+        """_summary_
+
+        Args:
+            channel (int): The number of the fysical channel of the Arduino.
+
+        Returns:
+            measurement_raw_channel_voltage (int): The measured voltage over the chosen channel in Arduino step units.
+        """
         self.channel = channel
         self.measurement_raw_channel_voltage = int(
             self.device.query(f"MEAS:CH{self.channel}?")
@@ -86,6 +105,14 @@ class ArduinoVISADevice:
         return self.measurement_raw_channel_voltage
 
     def get_input_voltage(self, channel):
+        """_summary_
+
+        Args:
+            channel (int): The number of the fysical channel of the Arduino.
+
+        Returns:
+            measurement_SI_channel_voltage (float): The measured voltage over the chosen channel in SI units (Volt [V]).
+        """
         self.channel = channel
         self.measurement_SI_channel_voltage = (
             int(self.device.query(f"MEAS:CH{self.channel}?")) / self.arduino_steps
