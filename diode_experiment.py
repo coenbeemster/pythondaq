@@ -1,8 +1,6 @@
 import numpy as np
 
-from arduino_device import ArduinoVISADevice, list_resourches
-
-list_resourches()  # Will give user the knowledge of which port he has to choose.
+from arduino_device import ArduinoVISADevice
 
 
 class DiodeExperiment:
@@ -19,21 +17,19 @@ class DiodeExperiment:
 
         self.resistance = 220  # Ohm
 
-    def scan(self, start, stop, step):
+    def scan(self, start, stop, step, amount_of_measurements):
         SI_led_voltage_list = []
         SI_led_current_list = []
         error_SI_led_voltage_list = []
         error_SI_led_current_list = []
 
-        amount_of_measurements = 10
-
-        for v in range(self.device_arduino_steps):
+        for v in np.arange(start, stop, step):
             total_raw_resistor_voltage = []
             total_raw_circuit_voltage = []
             for N in range(
                 0, amount_of_measurements
             ):  # We do this to get average values so the error gets smaller.
-                self.raw_send_voltage = self.device.set_output_value(v)
+                self.SI_send_voltage = self.device.set_output_voltage(v)
 
                 measurement_raw_resistor_voltage = self.device.get_input_value(
                     2
@@ -63,16 +59,14 @@ class DiodeExperiment:
             )
             raw_led_voltage = raw_circuit_voltage - raw_resistor_voltage
 
-            # converting LED/Resistor voltage from arduino step size unit to Volt (SI-unit)
+            # converting LED/Resistor voltage from arduino step size unit to Volt (SI-unit), not needed for send voltage since we've already converted this in arduino_device.py
             SI_led_voltage = raw_led_voltage * (
                 self.device_max_voltage / self.device_arduino_steps
             )
             SI_resistor_voltage = raw_resistor_voltage * (
                 self.device_max_voltage / self.device_arduino_steps
             )
-            self.SI_send_voltage = v * (
-                self.device_max_voltage / self.device_arduino_steps
-            )
+            self.SI_send_voltage = v
             SI_led_current = SI_resistor_voltage / self.resistance
             # errors
             sigma_SI_led_voltage = sigma_raw_led_voltage * (
@@ -94,20 +88,25 @@ class DiodeExperiment:
             error_SI_led_voltage_list.append(error_SI_led_voltage)
             error_SI_led_current_list.append(error_SI_led_current)
 
-            # print(
-            #     "|------------------------------------------------------------------------------------|"
-            # )
-            # print(
-            #     f"    Send voltage = {SI_send_voltage:.2f}    |   LED: {raw_led_voltage:.2f} ({SI_led_voltage:.2f} V)    |   Resistor: {raw_resistor_voltage:.2f} ({SI_resistor_voltage:.2f} V)."
-            # )
-            # print(
-            #     "|------------------------------------------------------------------------------------|"
-            # )
-            # print("")
+            # prints measurements in terminal so user knows how far the measurement is.
+            print(
+                "|------------------------------------------------------------------------------------|"
+            )
+            print(
+                f"    Send voltage = {self.SI_send_voltage:.2f}    |   LED: {raw_led_voltage:.2f} ({SI_led_voltage:.2f} V)    |   Resistor: {raw_resistor_voltage:.2f} ({SI_resistor_voltage:.2f} V)."
+            )
+            print(
+                "|------------------------------------------------------------------------------------|"
+            )
+            print("")
 
         self.raw_send_voltage = self.device.set_output_value(
             0
         )  # puts led off after measuring
 
-        self.error_SI_led_voltage_array = np.array(error_SI_led_voltage_list)
-        self.error_SI_led_current_array = np.array(error_SI_led_current_list)
+        return (
+            SI_led_voltage_list,
+            SI_led_current_list,
+            error_SI_led_voltage_list,
+            error_SI_led_current_list,
+        )

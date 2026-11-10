@@ -32,8 +32,10 @@ class ArduinoVISADevice:
     def set_output_voltage(self, v_SI):  # input voltage in Volt
         self.v_SI = v_SI
         self.v_arduino_units = (
-            self.v_SI / self.max_voltage
-        ) * self.arduino_steps  # voltage in volt to voltage in Arduino units.
+            round(  # round because arduino only accepts integer steps between 0-->2^n
+                (self.v_SI / self.max_voltage) * self.arduino_steps
+            )
+        )  # voltage in volt to voltage in Arduino units.
         self.raw_send_voltage = self.device.query(f"OUT:CH0 {self.v_arduino_units}")
         return self.raw_send_voltage
 
