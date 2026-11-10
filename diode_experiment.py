@@ -1,5 +1,6 @@
 """Control file MCV, the code in which the process of measuring is described based on the commands setted up in the Model file. All the calculations that have to be done in order to accieve the output wanted in the view file."""
 
+# CHECKEN OF HELP() WERKT ALS ARDUINO TOT MIJN BESCHIKKING IS!!!!!!!!!!!!!!!!!!!!
 import numpy as np
 
 from arduino_device import ArduinoVISADevice

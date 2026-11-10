@@ -1,5 +1,6 @@
 """Model of MVC, all code here is to make it possible in the controler to use commands to comminucate with the device."""
 
+# CHECKEN OF HELP() WERKT ALS ARDUINO TOT MIJN BESCHIKKING IS!!!!!!!!!!!!!!!!!!!!
 import pyvisa
 
 rm = pyvisa.ResourceManager("@py")
