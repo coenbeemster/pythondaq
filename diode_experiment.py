@@ -2,12 +2,8 @@ import csv
 
 import matplotlib.pyplot as plt
 import numpy as np
-import pyvisa
 
-rm = pyvisa.ResourceManager("@py")
-ports = rm.list_resources()
-
-from test_controller import ArduinoVISADevice, list_resourches
+from arduino_device import ArduinoVISADevice, list_resourches
 
 list_resourches()  # Will give user the knowledge of which port he has to choose.
 
