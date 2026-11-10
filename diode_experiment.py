@@ -1,5 +1,4 @@
 import csv
-import time
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -91,9 +90,7 @@ raw_send_voltage = device.query(f"OUT:CH0 0")  # puts led off after measuring
 error_SI_led_voltage_array = np.array(error_SI_led_voltage_list)
 error_SI_led_current_array = np.array(error_SI_led_current_list)
 
-with open(
-    "measurements.csv", "w", newline=""
-) as csvfile:  # alles in een csv bestand zetten.
+with open("measurements.csv", "w", newline="") as csvfile:  # everything in csv file.
     writer = csv.writer(csvfile)
     writer.writerow(["U [V]", "I [A]", "sigma_U", "sigma_I"])
     for U, I, sigma_U, sigma_I in zip(
@@ -104,7 +101,7 @@ with open(
     ):
         writer.writerow([U, I, sigma_U, sigma_I])
 
-# plotten
+# plotting
 plt.errorbar(
     SI_led_voltage_list,
     SI_led_current_list,
