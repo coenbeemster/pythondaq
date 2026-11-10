@@ -1,3 +1,7 @@
+# *IMPORTANT: THERE ARE PRINT STATEMENTS IN THE DEFINED CLASS, WHEN A USER WANT TO USE THE CLASS
+# IN A CODE THEY HAVE TO REMOVE THE PRINT STATEMENTS, I DID THIS TO MAKE THE VALUES LOOK MORE
+# CLEAR IN TERMINAL WHILE TESTING CODE*
+
 import pyvisa
 
 rm = pyvisa.ResourceManager("@py")
@@ -26,7 +30,8 @@ class ArduinoVISADevice:
 
     def set_output_value(self, v_arduino_units):  # input voltage in Arduino Units
         self.v_arduino_units = v_arduino_units
-        raw_send_voltage = self.device.query(f"OUT:CH0 {self.v_arduino_units}")
+        self.raw_send_voltage = self.device.query(f"OUT:CH0 {self.v_arduino_units}")
+        return self.raw_send_voltage
 
     def set_output_voltage(self, v_SI):  # input voltage in Volt
         self.v_SI = v_SI
