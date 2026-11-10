@@ -55,12 +55,13 @@ class ArduinoVISADevice:
             f"The raw voltage in Arduino units on channel {self.channel} = {self.measurement_raw_channel_voltage}."
         )
 
-    def get_input_voltage(self, chanel):
+    def get_input_voltage(self, channel):
+        self.channel = channel
         self.measurement_SI_channel_voltage = (
             int(self.device.query(f"MEAS:CH{self.channel}?")) / self.arduino_steps
         ) * self.max_voltage
         return self.measurement_SI_channel_voltage and print(
-            f"The raw voltage in SI units on channel {self.channel} = {self.measurement_SI_channel_voltage} Volt."
+            f"The raw voltage in SI units on channel {self.channel} = {self.measurement_SI_channel_voltage:.2f} Volt."
         )
 
 
@@ -72,3 +73,5 @@ device.set_output_value(828)
 device.get_output_value()
 device.get_input_value(1)
 device.get_input_value(2)
+device.get_input_voltage(1)
+device.get_input_voltage(2)
