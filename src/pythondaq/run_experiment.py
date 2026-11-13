@@ -6,15 +6,15 @@ import csv
 import matplotlib.pyplot as plt
 import numpy as np
 
-from diode_experiment import DiodeExperiment
+from pythondaq.diode_experiment import DiodeExperiment
 
-port = input("Which port is the Ardiuno in?")
+port = input("Which port is the Ardiuno in? ")
 
 measurement_1 = DiodeExperiment(port)
-start = float(input("From which voltage do you want to start measuring?"))
-stop = float(input("At which voltage do you wnat to stop measuring (max = 3.3V)?"))
-step = float(input("How big do you want your steps to be in Volt? (step<stop)"))
-amount_of_measurements = int(input("How much measurements do you want to do?"))
+start = float(input("From which voltage do you want to start measuring? "))
+stop = float(input("At which voltage do you want to stop measuring (max = 3.3V)? "))
+step = float(input("How big do you want your steps to be in Volt? (step<stop)? "))
+amount_of_measurements = int(input("How much measurements do you want to do? "))
 # User is able to measure how he wants to measure.
 
 (  # setting the output lists equal to the measurement which will return those lists
