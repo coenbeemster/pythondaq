@@ -55,7 +55,7 @@ plt.errorbar(
 )
 plt.ylabel("Current(I) in Ampère (A)")
 plt.xlabel("Voltage (U) in Volt (V)")
-
+plt.show()
 plt.savefig("Led_Current-Voltage_graph")
 
 # CHECKEN OF HELP() WERKT
