@@ -1,6 +1,6 @@
 """Control file MCV, the code in which the process of measuring is described based on the commands setted up in the Model file. All the calculations that have to be done in order to accieve the output wanted in the view file."""
 
-# CHECKEN OF HELP() WERKT ALS ARDUINO TOT MIJN BESCHIKKING IS!!!!!!!!!!!!!!!!!!!!
+# CHECKEN OF HELP() WERKT
 import numpy as np
 
 from arduino_device import ArduinoVISADevice
@@ -40,7 +40,7 @@ class DiodeExperiment:
             SI_led_voltage_list (list[float]): A list with all the mean values per value in SI units (Volt [V]). With values I mean the voltage over the LED.
             SI_led_current_list (list[float]): A list with all the mean values per value in SI units (Ampère [A]). With values I mean the current over the LED.
             error_SI_led_voltage_list (list[float]):A list with all the errors on voltage per value in SI units (Volt [V]).
-            error_SI_led_current_list (list[float])A list with all the errors on current per value in SI units (Ampère [A]).
+            error_SI_led_current_list: (list[float])A list with all the errors on current per value in SI units (Ampère [A]).
         """
         SI_led_voltage_list = []
         SI_led_current_list = []

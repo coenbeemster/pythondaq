@@ -1,22 +1,23 @@
 """Model of MVC, all code here is to make it possible in the controler to use commands to comminucate with the device."""
 
-# CHECKEN OF HELP() WERKT ALS ARDUINO TOT MIJN BESCHIKKING IS!!!!!!!!!!!!!!!!!!!!
+# CHECKEN OF HELP() WERKT
 import pyvisa
 
 rm = pyvisa.ResourceManager("@py")
 ports = rm.list_resources()
-"""This lets Python have acces to your physical ports and will make a list from all ports that are currently in use."""
+# This lets Python have acces to your physical ports and will make a list from all ports that are currently in use.
 
 
 def list_resourches():
+    """Will give user the knowledge of which port he has to choose."""
     print(f"Arduino can be in port(s): {ports}.")
 
 
-list_resourches()  # Will give user the knowledge of which port he has to choose.
+list_resourches()
 
 
 class ArduinoVISADevice:
-    """ArduinoVISA device defines commands for the ARDUINO for user friendlyness"""
+    """ArduinoVISADevice defines commands for the ARDUINO for user friendlyness"""
 
     def __init__(self, port, max_voltage, arduino_steps):
         """Defining certain parameters that the code have to save.
