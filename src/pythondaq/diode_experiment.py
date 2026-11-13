@@ -3,7 +3,7 @@
 # CHECKEN OF HELP() WERKT
 import numpy as np
 
-from pythondaq.arduino_device import ArduinoVISADevice
+from pythondaq.arduino_device import ArduinoVISADevice, list_resourches
 
 
 class DiodeExperiment:

@@ -6,7 +6,9 @@ import csv
 import matplotlib.pyplot as plt
 import numpy as np
 
-from pythondaq.diode_experiment import DiodeExperiment
+from pythondaq.diode_experiment import DiodeExperiment, list_resourches
+
+list_resourches()
 
 port = input("Which port is the Ardiuno in? ")
 

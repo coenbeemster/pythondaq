@@ -4,16 +4,14 @@
 import pyvisa
 
 rm = pyvisa.ResourceManager("@py")
-ports = rm.list_resources()
+
 # This lets Python have acces to your physical ports and will make a list from all ports that are currently in use.
 
 
 def list_resourches():
     """Will give user the knowledge of which port he has to choose."""
+    ports = rm.list_resources()
     print(f"Arduino can be in port(s): {ports}.")
-
-
-list_resourches()
 
 
 class ArduinoVISADevice:
@@ -120,3 +118,7 @@ class ArduinoVISADevice:
             int(self.device.query(f"MEAS:CH{self.channel}?")) / self.arduino_steps
         ) * self.max_voltage
         return self.measurement_SI_channel_voltage
+
+
+if __name__ == "__main__":
+    list_resourches()
