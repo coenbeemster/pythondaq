@@ -182,4 +182,3 @@ cython_debug/
 *.csv
 *.bundle
 *.png
-*.png
