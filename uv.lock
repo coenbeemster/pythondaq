@@ -380,6 +380,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "matplotlib" },
+    { name = "numpy" },
     { name = "pyserial" },
     { name = "pyvisa" },
     { name = "pyvisa-py" },
@@ -388,6 +389,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "numpy", specifier = ">=2.5.4" },
     { name = "pyserial", specifier = ">=3.5" },
     { name = "pyvisa", specifier = ">=1.16.2" },
     { name = "pyvisa-py", specifier = ">=0.8.1" },
