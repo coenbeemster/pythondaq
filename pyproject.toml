@@ -5,6 +5,7 @@ description = "With this files you will be able to measure voltage and current o
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "click>=8.5.1",
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "pyserial>=3.5",
@@ -16,6 +17,7 @@ authors = [{ name = "Coen Beemster", email = "beemstercoen@gmail.com" }]
 
 [project.scripts]
 pythondaq = "pythondaq.run_from_terminal:main"
+diode = "pythondaq.cli:cmd_group"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
