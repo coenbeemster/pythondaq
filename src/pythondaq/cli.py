@@ -15,9 +15,9 @@ def list_function():
     list_resourches()
 
 
-@cmd_group("scan")
-@cmd_group.argument("port")
-@cmd_group.option(
+@cmd_group.command("scan")
+@click.argument("port")
+@click.option(
     "-i",
     "--start",
     default=0,
@@ -25,7 +25,7 @@ def list_function():
     show_default=True,
     type=float,
 )
-@cmd_group.option(
+@click.option(
     "-f",
     "--stop",
     default=3.3,
@@ -33,14 +33,14 @@ def list_function():
     show_default=True,
     type=float,
 )
-@cmd_group.option(
+@click.option(
     "-s",
     "--step",
     default=0.01,
     help="How big the steps of the Arduino are when running trough the voltages in SI units (Volt [V]).",
     type=float,
 )
-@cmd_group.option(
+@click.option(
     "-N",
     "--amount_of_measurements",
     default=1,
