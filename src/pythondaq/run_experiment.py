@@ -1,6 +1,5 @@
 """View of MVC in which the user can do experiments without having to bother about controling the Arduino or doing the maths behind measuring."""
 
-# CHECKEN OF HELP() WERKT
 import csv
 
 import matplotlib.pyplot as plt
@@ -57,6 +56,3 @@ plt.ylabel("Current(I) in Ampère (A)")
 plt.xlabel("Voltage (U) in Volt (V)")
 plt.savefig("Led_Current-Voltage_graph")
 plt.show()
-
-
-# CHECKEN OF HELP() WERKT
