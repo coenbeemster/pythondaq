@@ -12,6 +12,7 @@ list_resourches()
 port = input("Which port is the Ardiuno in? ")
 
 measurement_1 = DiodeExperiment(port)
+measurement_1.device.get_identification()
 start = float(input("From which voltage do you want to start measuring? "))
 stop = float(input("At which voltage do you want to stop measuring (max = 3.3V)? "))
 step = float(input("How big do you want your steps to be in Volt? (step<stop)? "))

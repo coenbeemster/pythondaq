@@ -22,7 +22,6 @@ class DiodeExperiment:
         self.device = ArduinoVISADevice(
             self.port, self.device_max_voltage, self.device_arduino_steps
         )
-        self.device.get_identification()
 
         self.resistance = 220  # Ohm
 
