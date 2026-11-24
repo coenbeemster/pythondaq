@@ -1,6 +1,17 @@
 """Model of MVC, all code here is to make it possible in the controler to use commands to comminucate with the device."""
 
+import warnings
+
 import pyvisa
+
+warnings.filterwarnings(
+    "ignore",
+    message="TCPIP::hislip resource discovery requires the zeroconf package to be installed... try 'pip install zeroconf",
+)
+warnings.filterwarnings(
+    "ignore",
+    message="TCPIP:instr resource discovery is limited to the default interface.Install psutil: pip install psutil if you want to scan all interfaces.",
+)
 
 rm = pyvisa.ResourceManager("@py")
 
