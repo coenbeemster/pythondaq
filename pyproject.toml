@@ -20,7 +20,15 @@ authors = [{ name = "Coen Beemster", email = "beemstercoen@gmail.com" }]
 [project.scripts]
 pythondaq = "pythondaq.run_from_terminal:main"
 diode = "pythondaq.cli:cmd_group"
+gui = "pythondaq.gui:main"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
+
+
+[tool.poe.tasks.compile]
+shell = """
+pyside6-uic src/pythondaq/mainwindow.ui --output src/pythondaq/ui_mainwindow.py
+"""
+interpreter = ["posix", "powershell"]
