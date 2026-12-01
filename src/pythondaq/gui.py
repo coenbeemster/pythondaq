@@ -11,6 +11,7 @@ from PySide6.QtCore import Slot
 
 from pythondaq.arduino_device import rm
 from pythondaq.diode_experiment import DiodeExperiment
+from pythondaq.explosion import trigger_explosion
 from pythondaq.rainbow import enable_rainbow_text
 
 # PyQtGraph global options
@@ -59,6 +60,7 @@ class UserInterface(QtWidgets.QMainWindow):
         # Button which sends you to the set up of the experiment
         self.link_button = QtWidgets.QPushButton("Setup experiment?")
         controls_vbox.addWidget(self.link_button)
+        controls_vbox.addStretch()
 
         # Arduino port selector using rm from arduino_device.py
         controls_vbox.addWidget(QtWidgets.QLabel("Arduino port:"))
@@ -105,6 +107,8 @@ class UserInterface(QtWidgets.QMainWindow):
         # Save data button
         self.save_button = QtWidgets.QPushButton("Save data")
         controls_vbox.addWidget(self.save_button)
+        controls_vbox.addStretch()
+        controls_vbox.addStretch()
 
         # Funny button
         controls_vbox.addWidget(QtWidgets.QLabel("Do not push the button below!"))
@@ -124,7 +128,9 @@ class UserInterface(QtWidgets.QMainWindow):
 
     @Slot()
     def nopush_pushed(self):
-        webbrowser.open("https://share.google/7SAsOkDYoevcdc7i1")
+        webbrowser.open(
+            "https://drive.google.com/file/d/14_qvSoEAKdgGlRwDNCUZeuJrIarYS9Ci/view"
+        )
 
     def link_clicked(self):
         webbrowser.open(
@@ -156,6 +162,7 @@ class UserInterface(QtWidgets.QMainWindow):
 
         # Open Arduino right before scanning and always close it after measuring
         measurement_1 = DiodeExperiment(port)
+        trigger_explosion(self.start_button, count=100, scale=5)
         try:
             (
                 self.SI_led_voltage_list,
