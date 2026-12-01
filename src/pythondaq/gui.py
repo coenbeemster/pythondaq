@@ -11,6 +11,7 @@ from PySide6.QtCore import Slot
 
 from pythondaq.arduino_device import rm
 from pythondaq.diode_experiment import DiodeExperiment
+from pythondaq.rainbow import enable_rainbow_text
 
 # PyQtGraph global options
 pg.setConfigOption("background", "w")
@@ -84,7 +85,7 @@ class UserInterface(QtWidgets.QMainWindow):
 
         # Step size in Volt [V]
         controls_vbox.addWidget(QtWidgets.QLabel("Step size [V]:"))
-        self.stepsize_SI = QtWidgets.QDoubleSpinBox(minimum=0.00000000001, maximum=3.3)
+        self.stepsize_SI = QtWidgets.QDoubleSpinBox(minimum=0.01, maximum=3.3)
         self.stepsize_SI.setSingleStep(0.01)
         self.stepsize_SI.setDecimals(2)
         self.stepsize_SI.setSuffix(" V")
@@ -105,13 +106,15 @@ class UserInterface(QtWidgets.QMainWindow):
         self.save_button = QtWidgets.QPushButton("Save data")
         controls_vbox.addWidget(self.save_button)
 
-        # Push all controls to the north-south top so it will look way cleaner.
-        # controls_vbox.addStretch()
-
         # Funny button
         controls_vbox.addWidget(QtWidgets.QLabel("Do not push the button below!"))
         self.nopush_button = QtWidgets.QPushButton("Don't click on me!")
         controls_vbox.addWidget(self.nopush_button)
+        self.nopush_button.setObjectName("crazybutton")
+        self.nopush_button.setStyleSheet(
+            "QWidget#crazybutton { background-color: black; }"
+        )
+        enable_rainbow_text(self.nopush_button)
 
         # Connect buttons to slot methods
         self.start_button.clicked.connect(self.scan_and_plot)
@@ -121,11 +124,7 @@ class UserInterface(QtWidgets.QMainWindow):
 
     @Slot()
     def nopush_pushed(self):
-        QtWidgets.QMessageBox(
-            self,
-            "Why did you push the button?",
-            webbrowser.open("https://share.google/7SAsOkDYoevcdc7i1"),
-        )
+        webbrowser.open("https://share.google/7SAsOkDYoevcdc7i1")
 
     def link_clicked(self):
         webbrowser.open(
