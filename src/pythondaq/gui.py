@@ -79,7 +79,7 @@ class UserInterface(QtWidgets.QMainWindow):
 
         # Step size in Volt [V]
         controls_vbox.addWidget(QtWidgets.QLabel("Step size [V]:"))
-        self.stepsize_SI = QtWidgets.QDoubleSpinBox(minimum=0.01, maximum=3.3)
+        self.stepsize_SI = QtWidgets.QDoubleSpinBox(minimum=0.00000000001, maximum=3.3)
         self.stepsize_SI.setSingleStep(0.01)
         self.stepsize_SI.setDecimals(2)
         self.stepsize_SI.setSuffix(" V")
@@ -173,8 +173,8 @@ class UserInterface(QtWidgets.QMainWindow):
         )
         self.plot_widget.addItem(error_bars)
 
-        self.plot_widget.setLabel("left", "Current (I) [A]")
-        self.plot_widget.setLabel("bottom", "Voltage (U) [V]")
+        self.plot_widget.setLabel("left", "Current [A]")
+        self.plot_widget.setLabel("bottom", "Voltage [V]")
 
     @Slot()
     def save_data(self):
