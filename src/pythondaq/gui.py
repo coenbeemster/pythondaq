@@ -129,7 +129,7 @@ class UserInterface(QtWidgets.QMainWindow):
     @Slot()
     def nopush_pushed(self):
         webbrowser.open(
-            "https://drive.google.com/file/d/14_qvSoEAKdgGlRwDNCUZeuJrIarYS9Ci/view"
+            "https://drive.google.com/file/d/1RDToXIxaqHd45CpddNQ2fUvlG7O33Laj/view?usp=sharing"
         )
 
     def link_clicked(self):
