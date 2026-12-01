@@ -25,6 +25,10 @@ class DiodeExperiment:
 
         self.resistance = 220  # Ohm
 
+    def identification(self):
+        identification = self.device.get_identification()
+        return identification
+
     def scan(self, start, stop, step, amount_of_measurements):
         """Actually meassuring.
 
@@ -109,18 +113,6 @@ class DiodeExperiment:
             # errors
             error_SI_led_voltage_list.append(error_SI_led_voltage)
             error_SI_led_current_list.append(error_SI_led_current)
-
-            # prints measurements in terminal so user knows how far the measurement is.
-            print(
-                "|------------------------------------------------------------------------------------|"
-            )
-            print(
-                f"    Send voltage = {self.SI_send_voltage:.2f}    |   LED: {raw_led_voltage:.2f} ({SI_led_voltage:.2f} V)    |   Resistor: {raw_resistor_voltage:.2f} ({SI_resistor_voltage:.2f} V)."
-            )
-            print(
-                "|------------------------------------------------------------------------------------|"
-            )
-            print("")
 
         self.raw_send_voltage = self.device.set_output_value(
             0

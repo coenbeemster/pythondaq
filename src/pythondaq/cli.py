@@ -11,19 +11,18 @@ from pythondaq.diode_experiment import DiodeExperiment, list_resourches
 
 @click.group()
 def cmd_group():
-    """To let Python know we wont do anything with cmd_group, we only define it here."""
-    pass
+    """Group to let user be able to control experiment trough terminal."""
 
 
 @cmd_group.command("list")
 def list_function():
     """Returns confirmation of command and a list in which port(s) the Arduino can be."""
     print("Work in progress...")
-    list_resourches()
+    print(list_resourches())
 
 
 @cmd_group.command("scan")
-@click.argument("port")
+@click.argument("port", help="User needs to give a port in terminal in order to scan.")
 @click.option(
     "-i",
     "--start",
@@ -50,7 +49,7 @@ def list_function():
 @click.option(
     "-N",
     "--amount_of_measurements",
-    default=1,
+    default=3,
     help="Amount of measurements that you do.",
     type=int,
 )
@@ -78,6 +77,10 @@ def scan_function(port, start, stop, step, amount_of_measurements, output, graph
         error_SI_led_voltage_list,
         error_SI_led_current_list,
     ) = measurement_1.scan(start, stop, step, amount_of_measurements)
+    for i in range(len(SI_led_voltage_list)):
+        print("|---------------------------|")
+        print(f"    SI voltage = {SI_led_voltage_list[i]:.2f} V.")
+        print("|---------------------------|")
     if output:
         with open(f"{output}.csv", "w", newline="") as csvfile:
             # Writing the data into a csv file (usefull for further data processing).
@@ -109,8 +112,8 @@ def scan_function(port, start, stop, step, amount_of_measurements, output, graph
 
 
 @cmd_group.command("info")
-@click.argument("port")
+@click.argument("port", help="User needs to give a port in terminal in order to scan.")
 def info_function(port):
     """Confirming that the right piece of hardware is plugged in."""
     measurement_1 = DiodeExperiment(port)
-    measurement_1.device.get_identification()
+    print(measurement_1.identification())

@@ -21,7 +21,7 @@ rm = pyvisa.ResourceManager("@py")
 def list_resourches():
     """Will give user the knowledge of which port he has to choose."""
     ports = rm.list_resources()
-    print(f"Arduino can be in port(s): {ports}.")
+    return ports
 
 
 class ArduinoVISADevice:
@@ -45,7 +45,7 @@ class ArduinoVISADevice:
     def get_identification(self):
         """Confirming that the right piece of hardware is plugged in."""
         identification = self.device.query("*IDN?")
-        print(identification)
+        return identification
 
     def set_output_value(self, v_arduino_units):  # input voltage in Arduino Units
         """Putting a voltage on channel 0, magintude of voltage in Arduino step units.

@@ -2,6 +2,7 @@
 
 import csv
 import sys
+import webbrowser
 
 import numpy as np
 import pyqtgraph as pg
@@ -54,6 +55,10 @@ class UserInterface(QtWidgets.QMainWindow):
         controls_vbox = QtWidgets.QVBoxLayout()
         hbox.addLayout(controls_vbox, stretch=1)
 
+        # Button which sends you to the set up of the experiment
+        self.link_button = QtWidgets.QPushButton("Setup experiment?")
+        controls_vbox.addWidget(self.link_button)
+
         # Arduino port selector using rm from arduino_device.py
         controls_vbox.addWidget(QtWidgets.QLabel("Arduino port:"))
         self.port_box = QtWidgets.QComboBox()
@@ -101,13 +106,32 @@ class UserInterface(QtWidgets.QMainWindow):
         controls_vbox.addWidget(self.save_button)
 
         # Push all controls to the north-south top so it will look way cleaner.
-        controls_vbox.addStretch()
+        # controls_vbox.addStretch()
+
+        # Funny button
+        controls_vbox.addWidget(QtWidgets.QLabel("Do not push the button below!"))
+        self.nopush_button = QtWidgets.QPushButton("Don't click on me!")
+        controls_vbox.addWidget(self.nopush_button)
 
         # Connect buttons to slot methods
         self.start_button.clicked.connect(self.scan_and_plot)
         self.save_button.clicked.connect(self.save_data)
+        self.link_button.clicked.connect(self.link_clicked)
+        self.nopush_button.clicked.connect(self.nopush_pushed)
 
     @Slot()
+    def nopush_pushed(self):
+        QtWidgets.QMessageBox(
+            self,
+            "Why did you push the button?",
+            webbrowser.open("https://share.google/7SAsOkDYoevcdc7i1"),
+        )
+
+    def link_clicked(self):
+        webbrowser.open(
+            "https://natuurkundepracticumamsterdam.github.io/ecpc/communicatie/#__tabbed_1_2"
+        )
+
     def scan_and_plot(self):
         """Opens the selected Arduino, runs a LED scan using the chosen widget values, closes the Arduino again and plots the result with error bars."""
         port = self.port_box.currentText()
@@ -140,6 +164,7 @@ class UserInterface(QtWidgets.QMainWindow):
                 self.error_SI_led_voltage_list,
                 self.error_SI_led_current_list,
             ) = measurement_1.scan(start, stop, step, amount_of_measurements)
+
         finally:
             measurement_1.device.device.close()
 
